@@ -1,0 +1,75 @@
+<html><body><meta charset="utf-8"><style>
+.title {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+</style><h1 class="title">script.js</h1><p></p><div align="left">
+ <span style="font-size:16">//&nbsp;قلوب&nbsp;متساقطة</span>
+</div><div align="left">
+ <span style="font-size:16">const&nbsp;colors&nbsp;=&nbsp;['#ff0066','#ff66b3','#ff3399','#ff99cc'];</span>
+</div><div align="left">
+ <span style="font-size:16">function&nbsp;createHeart(){</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;const&nbsp;heart&nbsp;=&nbsp;document.createElement('div');</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.className='heart';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.innerText='❤';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.style.left=Math.random()*window.innerWidth+'px';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.style.color=colors[Math.floor(Math.random()*colors.length)];</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.style.fontSize=(10+Math.random()*20)+'px';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;heart.style.animationDuration=(3+Math.random()*5)+'s';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;document.getElementById('hearts').appendChild(heart);</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;setTimeout(()=&gt;heart.remove(),8000);</span>
+</div><div align="left">
+ <span style="font-size:16">}</span>
+</div><div align="left">
+ <span style="font-size:16">setInterval(createHeart,300);</span>
+</div><br><div align="left">
+ <span style="font-size:16">//&nbsp;تايمر&nbsp;مفصل</span>
+</div><div align="left">
+ <span style="font-size:16">const&nbsp;startDate&nbsp;=&nbsp;new&nbsp;Date("2025-10-11T00:00:00");</span>
+</div><div align="left">
+ <span style="font-size:16">function&nbsp;updateTimer(){</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;const&nbsp;now&nbsp;=&nbsp;new&nbsp;Date();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;y&nbsp;=&nbsp;now.getFullYear()&nbsp;-&nbsp;startDate.getFullYear();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;m&nbsp;=&nbsp;now.getMonth()&nbsp;-&nbsp;startDate.getMonth();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;d&nbsp;=&nbsp;now.getDate()&nbsp;-&nbsp;startDate.getDate();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;h&nbsp;=&nbsp;now.getHours()&nbsp;-&nbsp;startDate.getHours();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;min&nbsp;=&nbsp;now.getMinutes()&nbsp;-&nbsp;startDate.getMinutes();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;let&nbsp;s&nbsp;=&nbsp;now.getSeconds()&nbsp;-&nbsp;startDate.getSeconds();</span>
+</div><br><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(s&lt;0){s+=60;min--}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(min&lt;0){min+=60;h--}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(h&lt;0){h+=24;d--}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(d&lt;0){d+=new&nbsp;Date(now.getFullYear(),now.getMonth(),0).getDate();m--;}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(m&lt;0){m+=12;y--;}</span>
+</div><br><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;const&nbsp;timerEl&nbsp;=&nbsp;document.getElementById('timer');</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;&nbsp;if(timerEl)&nbsp;timerEl.innerText=`⏳&nbsp;${y}&nbsp;سنين&nbsp;•&nbsp;${m}&nbsp;شهور&nbsp;•&nbsp;${d}&nbsp;أيام&nbsp;•&nbsp;${h}&nbsp;ساعات&nbsp;•&nbsp;${min}&nbsp;دقائق&nbsp;•&nbsp;${s}&nbsp;ثواني`;</span>
+</div><div align="left">
+ <span style="font-size:16">}</span>
+</div><div align="left">
+ <span style="font-size:16">setInterval(updateTimer,1000);</span>
+</div><div align="left">
+ <span style="font-size:16">updateTimer();</span>
+</div><p></p></body></html>

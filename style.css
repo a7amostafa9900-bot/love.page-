@@ -1,0 +1,86 @@
+style.css
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma;
+  background:#0f0f0f;
+  color:#fff;
+  overflow-x:hidden;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+  text-align:center;
+}
+aside{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+img{
+  max-width:100%;
+  border-radius:15px;
+  margin:15px 0;
+}
+audio{
+  width:100%;
+  margin:15px 0;
+}
+#timer{
+  font-size:22px;
+  color:#ff0066;
+  margin:30px 0;
+  font-weight:bold;
+}
+
+/* صفحة الباسورد */
+.password-box{
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  color:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  max-width:400px;
+  margin:50px auto;
+}
+.password-box h1{margin-bottom:20px;}
+.password-box input{
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  outline:none;
+}
+.password-box button{
+  margin-top:15px;
+  padding:14px 30px;
+  border:none;
+  border-radius:12px;
+  background:#ff0066;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+#error{margin-top:10px;color:#ffd1dc;}
+
+/* قلب متساقط */
+#hearts{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform: translateY(-50px);}
+  100%{transform: translateY(100vh);}
+}
